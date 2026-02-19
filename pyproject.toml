@@ -1,0 +1,34 @@
+[tool.poetry]
+name = "watcher"
+version = "0.1.0"
+description = "CLI Market Watcher"
+authors = ["Your Name <you@example.com>"]
+packages = [{include = "*.py", from = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.12"
+stockdex = "*"
+pandas = "*"
+rich = "*"
+typer = "*"
+
+[tool.poetry.scripts]
+watcher = "watcher.cli:run_tool"
+
+[project]
+name = "watcher"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "stockdex",
+    "pandas",
+    "rich",
+    "typer",
+]
+
+[project.scripts]
+watcher = "watcher.cli:run_tool"
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"

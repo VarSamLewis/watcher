@@ -1,0 +1,3 @@
+stockdex
+pandas
+rich
