@@ -1,0 +1,44 @@
+name: Build and Verify Package
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
+          export PATH="$HOME/.local/bin:$PATH"
+
+      - name: Install Dependencies
+        run: poetry install
+
+      - name: Poetry Build
+        run: poetry build
+
+      - name: Verify Build Artifacts
+        run: |
+          echo "Checking for build files..."
+          ls -R dist/
+          
+          # Use unzip to look inside the wheel and verify the package structure
+          WHEEL_FILE=$(ls dist/*.whl)
+          echo "Inspecting $WHEEL_FILE..."
+          unzip -l "$WHEEL_FILE" | grep "watcher/__init__.py"
+          unzip -l "$WHEEL_FILE" | grep "watcher/watcher.py"
+          unzip -l "$WHEEL_FILE" | grep "watcher/cli.py"
+          
+          echo "✅ Build verification successful!"
