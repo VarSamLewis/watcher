@@ -5,7 +5,7 @@ from rich.live import Live
 from rich.console import Console
 from watcher.watcher import Watcher 
 
-def run_tool():
+def run_tool() -> None:
     parser = argparse.ArgumentParser(description="CLI Market Watcher")
     parser.add_argument("tickers", nargs="+", help="Enter one or more Yahoo Finance Tickers")
     args = parser.parse_args()
