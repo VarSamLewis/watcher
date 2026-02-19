@@ -38,8 +38,32 @@ watcher AAPL MSFT GOOGL
 
 The display updates every 60 seconds. Press `Ctrl+C` to exit.
 
+## Development
+
+### Linting
+
+```bash
+uvx ruff check src/
+```
+
+### Type checking
+
+```bash
+uvx mypy src/
+```
+
+Both tools run against `src/` without needing to be added as project dependencies.
+
+### Tests
+
+```bash
+uv sync --extra dev
+.venv/bin/pytest tests/ -v
+```
+
 ## Dependencies
 
 - `stockdex` - Yahoo Finance data fetching
 - `pandas` - Data handling
 - `rich` - Terminal table rendering
+- `pydantic` - Runtime schema validation

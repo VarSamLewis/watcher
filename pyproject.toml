@@ -11,6 +11,7 @@ stockdex = "*"
 pandas = "*"
 rich = "*"
 typer = "*"
+pydantic = "*"
 
 [tool.poetry.scripts]
 watcher = "watcher.cli:run_tool"
@@ -24,10 +25,14 @@ dependencies = [
     "pandas",
     "rich",
     "typer",
+    "pydantic",
 ]
 
 [project.scripts]
 watcher = "watcher.cli:run_tool"
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0"]
@@ -36,3 +41,9 @@ build-backend = "poetry.core.masonry.api"
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
